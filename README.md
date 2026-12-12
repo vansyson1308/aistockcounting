@@ -50,6 +50,12 @@ open http://localhost/scan        # mobile-first PWA; /api/health shows "opencv"
 Without trained weights, set `DETECTOR_BACKEND=classical` (the default in `.env.example`).
 This is a labelled OpenCV baseline. With `onnx`, a missing model returns 503; nothing is ever silently mocked.
 
+## Count by example (no training needed)
+Draw a box around one item and `POST /api/v1/count-like` counts every item of the same
+shape and colour on the tray, at any rotation; same-shape items of another colour are
+left out. It works before any model is trained. Details and synthetic-only results:
+`docs/competition/EXEMPLAR_COUNTING.md`.
+
 ## Data → model → evaluation
 See `training/README.md`: ingest (face blur) → OWLv2 pre-labels → CVAT review
 (`docs/competition/LABELING_HOWTO.md`) → frozen 70/15/15 split → `training/train_yolox.py` →

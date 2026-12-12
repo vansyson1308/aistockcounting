@@ -3,6 +3,7 @@
 from app.agent.tools.assess_quality import QualityResult, assess_quality
 from app.agent.tools.compare_previous import CompareResult, compare_previous
 from app.agent.tools.detect import DetectResult, detect
+from app.agent.tools.exemplar_count import ExemplarResult, exemplar_count
 from app.agent.tools.rectify_tray import RectifyResult, rectify_tray
 from app.agent.tools.reduce_glare import GlareResult, reduce_glare
 from app.agent.tools.render_evidence import EvidenceSheet, render_evidence
@@ -25,6 +26,7 @@ __all__ = [
     "CompareResult",
     "DetectResult",
     "EvidenceSheet",
+    "ExemplarResult",
     "GlareResult",
     "QualityResult",
     "RectifyResult",
@@ -33,6 +35,7 @@ __all__ = [
     "assess_quality",
     "compare_previous",
     "detect",
+    "exemplar_count",
     "rectify_tray",
     "reduce_glare",
     "regions_from_dets",

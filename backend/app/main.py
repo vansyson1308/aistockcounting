@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from prometheus_client import generate_latest
 from pydantic import ValidationError
 
-from app.api.routes import agent, count, export, history, save, stats, truth
+from app.api.routes import agent, count, exemplar, export, history, save, stats, truth
 from app.core.auth import enforce_optional_auth
 from app.core.config import get_settings
 from app.core.logging import RequestContextMiddleware, setup_logging
@@ -157,6 +157,11 @@ async def api_health() -> dict[str, object]:
 
 app.include_router(
     count.router,
+    prefix=settings.api_prefix,
+    dependencies=[Depends(enforce_optional_auth)],
+)
+app.include_router(
+    exemplar.router,
     prefix=settings.api_prefix,
     dependencies=[Depends(enforce_optional_auth)],
 )
